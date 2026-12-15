@@ -1,6 +1,6 @@
 # DoraHacks build text (draft)
 
-Paste into the BUILD form. Fill the `TODO` links first.
+Paste into the BUILD form.
 
 ---
 
@@ -9,10 +9,10 @@ Paste into the BUILD form. Fill the `TODO` links first.
 **One-liner:** A provably fair 3D trap-bridge game on Gno.land: cross 9 rows, cash out any time, and verify the whole board after you play.
 
 **Links**
-- Realm (Onyx testnet): `gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep`. Deployed 12 Dec (tx `6cece23b466533bec8da4b2429ba4172c765d1fa9b150d03e20c02a69595099d`, block 1,802,793), waiting in the gpao approval queue. Live link: TODO once enabled (`https://onyx.testnets.gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep`)
-- Realm (mainnet): TODO
-- Code: TODO (GitHub repo URL)
-- Play: TODO (hosted `web/` build URL)
+- Realm (Onyx testnet, live): https://onyx.testnets.gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep (path `gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep`, deploy tx `6cece23b466533bec8da4b2429ba4172c765d1fa9b150d03e20c02a69595099d`, block 1,802,793)
+- Realm (mainnet): TODO after the GNOT batch
+- Code: https://github.com/lazydevpro/one-wrong-step-gno
+- Play: https://one-wrong-step-gno.vercel.app (Onyx, Adena wallet)
 - Demo video: TODO
 
 ---

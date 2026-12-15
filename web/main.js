@@ -1327,7 +1327,7 @@ function confetti(origin) {
 }
 
 // Share the result on X (prefilled post; the player edits and posts it themselves).
-const SITE_URL = 'https://one-wrong-step-gno.vercel.app'; // TODO: set once the Gno build is hosted
+const SITE_URL = 'https://one-wrong-step-gno.vercel.app';
 let lastResult = null;
 const DEATH_LINE = {
   lightning: 'got zapped by lightning ⚡', spikes: 'got skewered by spikes', cannon: 'took a cannonball to the face 💥',
