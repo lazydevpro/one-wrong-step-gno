@@ -1,0 +1,7 @@
+# house secrets: whoever has these can see every board
+bot/data/
+*.tmp
+.DS_Store
+node_modules/
+.claude/
+web/dist/

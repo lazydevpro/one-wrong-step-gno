@@ -1,0 +1,16 @@
+{
+  "name": "one-wrong-step-gno",
+  "private": true,
+  "type": "module",
+  "description": "3D frontend for One Wrong Step on Gno.land (Adena wallet + gno RPC). No bundler.",
+  "scripts": {
+    "dev": "DEV=1 node scripts/serve-site.mjs . 5173",
+    "build": "node scripts/build-site.mjs dist",
+    "serve": "node scripts/serve-site.mjs dist 5180"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
+    "three": "0.160.0"
+  }
+}
