@@ -9,11 +9,11 @@ Paste into the BUILD form.
 **One-liner:** A provably fair 3D trap-bridge game on Gno.land: cross 9 rows, cash out any time, and verify the whole board after you play.
 
 **Links**
-- Realm (Onyx testnet, live): https://onyx.testnets.gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep (path `gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep`, deploy tx `6cece23b466533bec8da4b2429ba4172c765d1fa9b150d03e20c02a69595099d`, block 1,802,793)
-- Realm (mainnet): TODO after the GNOT batch
+- Realm (mainnet, gnoland-1): https://gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep (path `gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep`, deploy tx `119d8cd663555aa44aa7de357539354e76abdc322d437609ab954aad31bb147e`, enabled 17 Dec; house bot live)
+- Realm (Onyx testnet): https://onyx.testnets.gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep (path `gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep`, deploy tx `6cece23b466533bec8da4b2429ba4172c765d1fa9b150d03e20c02a69595099d`, block 1,802,793)
 - Code: https://github.com/lazydevpro/one-wrong-step-gno
-- Play: https://one-wrong-step-gno.vercel.app (Onyx, Adena wallet)
-- Demo video: TODO
+- Play: https://one-wrong-step-gno.vercel.app (Gno.land mainnet, Adena wallet; add ?net=onyx for the testnet)
+- Demo video: https://youtu.be/6elZ4n0DT3g (unlisted)
 
 ---
 
@@ -39,7 +39,7 @@ The trust limits are stated plainly in the README: the operator can see your boa
 
 ## How it's built
 
-- **Realm** (`realm/onewrongstep`, Gno 0.9, crossing functions): game state in AVL trees, exported `RowMask` / `MultiplierAfter` so anyone can recompute a board, JSON views for clients, and a `Render` page with `txlink` actions. 12 tests cover odds, mask distribution, cash-out, loss, a full clear, bad seeds, timeouts, turn rules, roles and publishing. They pass on master and on v1.8.1-rc.1, the release Onyx runs.
+- **Realm** (`realm/onewrongstep`, Gno 0.9, crossing functions): game state in AVL trees, exported `RowMask` / `MultiplierAfter` so anyone can recompute a board, JSON views for clients, and a `Render` page with `txlink` actions. 12 tests cover odds, mask distribution, cash-out, loss, a full clear, bad seeds, timeouts, turn rules, roles and publishing. They pass on master, on v1.9.0 (mainnet) and on v1.8.1-rc.1 (Onyx).
 - **Storage-conscious:** on mainnet storage costs 100 ugnot per byte. A step locks **38 bytes** (it was 1.6 KB before we dropped a redundant index), so a full run locks about 0.4 GNOT.
 - **Resolver bot** (`bot/resolver.mjs`): keeps decks queued, reveals steps within seconds, publishes finished boards. Deck secrets are written to disk atomically *before* their commitments go onchain.
 - **3D client** (`web/`, no bundler): reads go straight to the RPC (`vm/qeval`); writes go through Adena's `DoContract`. Includes a dev-only wallet stand-in for testing the whole loop on `gnodev`.

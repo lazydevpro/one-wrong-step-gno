@@ -1,4 +1,4 @@
-// Networks the frontend can play on. Pick one with ?net=onyx|mainnet|local (default: onyx).
+// Networks the frontend can play on. Pick one with ?net=mainnet|onyx|local (default: mainnet).
 // For a local gnodev realm loaded from its own folder, pass ?net=local&realm=gno.land/r/ows/onewrongstep.
 const DEPLOYER = 'g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l';
 const REALM = `gno.land/r/${DEPLOYER}/onewrongstep`;
@@ -35,5 +35,5 @@ export const NETWORKS = {
 };
 
 const q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
-const net = NETWORKS[q.get('net')] ? q.get('net') : 'onyx';
+const net = NETWORKS[q.get('net')] ? q.get('net') : 'mainnet';
 export const CHAIN = { net, ...NETWORKS[net], ...(q.get('realm') ? { realm: q.get('realm') } : {}) };

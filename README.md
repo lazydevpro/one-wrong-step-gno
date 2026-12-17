@@ -6,8 +6,9 @@ like, or risk it for a bigger multiplier. One wrong step and the run is over.
 Built for the **Gnome Tavern** hackathon. The whole game lives in a Gno realm. Play it in the 3D client
 (`web/`, three.js + Adena wallet), or straight from the realm's page in gnoweb, where every action is a link.
 
-- **Realm (Onyx testnet):** `gno.land/r/<deployer>/onewrongstep` · _link added after deploy_
-- **Realm (mainnet):** _link added after deploy_
+- **Play:** https://one-wrong-step-gno.vercel.app (Gno.land mainnet, Adena wallet)
+- **Realm (mainnet, gnoland-1):** [gno.land/r/g1n3q3…/onewrongstep](https://gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep) · `gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep`
+- **Realm (Onyx testnet):** [onyx.testnets.gno.land/r/g1n3q3…/onewrongstep](https://onyx.testnets.gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep) (same path)
 
 ## Rules
 - The board is 9 rows × 5 tiles. On rows 1–4 each tile is a trap with p = 25 %; on rows 5–9, p = 50 %. A row
@@ -41,18 +42,18 @@ choose your deck, or hold up your run. v1 is free to play with points only; no t
 **In the 3D client:** serve `web/` (see *Develop*), click **Play onchain**, approve the connection in Adena, then
 **Start run**. Each move is one Adena confirmation. After the run, **Verify** waits for the house to publish the
 board, then re-derives every row in your browser: each seed must hash back to the commitment, and each row's
-traps must follow from its seed and your client seed. Add `?net=onyx` (default), `?net=mainnet` or `?net=local`.
+traps must follow from its seed and your client seed. It plays on mainnet by default; add `?net=onyx` or `?net=local` for the testnet or a local node.
 
 **From gnoweb:** open the realm page and click **Start a run**, then the tile links, then **Cash out**. Each link
 opens gnoweb's transaction helper for your wallet (Adena).
 
 **From the CLI:**
 ```bash
-REALM=gno.land/r/<deployer>/onewrongstep
-gnokey maketx call -pkgpath $REALM -func Start -args my-seed-123 -gas-fee 15000ugnot -gas-wanted 15000000 -max-deposit 1000000ugnot -chainid onyx-1 -remote https://onyx.rpc.onbloc.xyz:443 mykey
+REALM=gno.land/r/g1n3q3etn2n6pnj0vwghpsdszxf8lsq9pc43ag4l/onewrongstep
+gnokey maketx call -pkgpath $REALM -func Start -args my-seed-123 -gas-fee 15000ugnot -gas-wanted 15000000 -max-deposit 1000000ugnot -chainid gnoland-1 -remote https://rpc.gno.land:443 mykey
 gnokey maketx call -pkgpath $REALM -func Step -args 2 ...   # tile 3; wait for the reveal
 gnokey maketx call -pkgpath $REALM -func CashOut ...
-gnokey query vm/qeval -remote https://onyx.rpc.onbloc.xyz:443 -data "$REALM.GameJSON(1)"
+gnokey query vm/qeval -remote https://rpc.gno.land:443 -data "$REALM.GameJSON(1)"
 ```
 
 Measured on a local node (storage costs 100 ugnot per byte on Onyx and mainnet alike):
@@ -114,15 +115,15 @@ off the server:
 ```bash
 gnokey add owshouse -home ~/.ows-house                     # then fund it with a little GNOT
 gnokey maketx call -pkgpath gno.land/r/<deployer>/onewrongstep -func SetHouse -args <owshouse address> \
-  -gas-fee 12000ugnot -gas-wanted 12000000 -broadcast -chainid onyx-1 -remote https://onyx.rpc.onbloc.xyz:443 owsdeployer
-OWS_KEY=owshouse GNOKEY_HOME=~/.ows-house scripts/run-bot.sh onyx
+  -gas-fee 12000ugnot -gas-wanted 12000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 owsdeployer
+OWS_KEY=owshouse GNOKEY_HOME=~/.ows-house scripts/run-bot.sh mainnet
 ```
 The script refuses to start if its key isn't the realm's current house. A separate keybase also avoids
 gnokey's keybase lock clashing with your own CLI use.
 
 ## Deploy
 ```bash
-scripts/deploy.sh onyx      # or: mainnet (asks you to confirm; the path is permanent) / local (gnodev)
+scripts/deploy.sh mainnet   # asks you to confirm; the path is permanent. Also: onyx / local (gnodev)
 ```
 The script deploys `gno.land/r/<your-g1-address>/onewrongstep` with the key `owsdeployer` (override it with
 `OWS_KEY`). It uploads only the realm files, not the tests. The deployer becomes the admin and the house.

@@ -5,3 +5,4 @@ bot/data/
 node_modules/
 .claude/
 web/dist/
+video/
